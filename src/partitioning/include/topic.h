@@ -6,6 +6,11 @@ typedef struct{
     char* messages[MAX_MESSAGES];
     int count;
     unsigned long long log_offset;
+
+    // active segment tracking for disk log
+    unsigned long long active_base_offset;
+    unsigned long long active_size_bytes;
+    int active_initialized;  
 } Partition;
 
 typedef struct{
